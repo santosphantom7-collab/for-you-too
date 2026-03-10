@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Mellisa ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ff6a88,#ff99ac);
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    padding:60px 20px;
+}
+
+h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    font-size:20px;
+    opacity:0.9;
+}
+
+.poem{
+    max-width:650px;
+    margin:40px auto;
+    font-size:20px;
+    line-height:1.8;
+}
+
+button{
+    padding:14px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4b6e;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.hidden{
+    display:none;
+}
+
+/* floating hearts */
+
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>For Mellisa ❤️</h1>
+<div class="subtitle">A little Valentine secret for you...</div>
+
+<button onclick="showPoem()">Click to read my naughty thoughts 😉</button>
+
+<div id="poem" class="poem hidden">
+
+<p>
+Mellisa, you’re trouble in the sweetest way,<br>
+The kind that steals my thoughts all day.<br>
+Your smile pulls me closer in,<br>
+Like a beautiful little secret I want to live in.<br><br>
+
+Your eyes start fires you pretend not to see,<br>
+But trust me… they’re burning in me.<br>
+One look and my calm disappears,<br>
+Replaced by a thousand dangerous ideas.<br><br>
+
+You laugh, and suddenly I’m lost,<br>
+Not caring what the consequences cost.<br>
+Because loving you feels like a beautiful crime,<br>
+One I’d happily commit every time.<br><br>
+
+You’ve got magic in those lips<br>
+And mischief in your eyes,<br>
+And Mellisa, every time you smile…<br>
+You leave my heart completely hypnotized. ❤️
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function showPoem(){
+document.getElementById("poem").classList.remove("hidden");
+}
+
+/* floating hearts */
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+heart.style.animationDuration=(4+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
